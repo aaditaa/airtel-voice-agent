@@ -6,7 +6,7 @@
 - [x] 4. GitHub login (already done on this laptop)
 - [ ] 5. Work on the pitch deck during the build
 - [ ] 6. Check the agent in the Bolna dashboard
-- [ ] 7. Test calls, one at a time
+- [ ] 7. Test calls, one at a time: https://airtel-voice-agent-asha.vercel.app (case 1 first)
 - [ ] 8. Submit deck and eval set to get a testing turn
 - [ ] 9. Record one full call of about 60 seconds
 - [ ] 10. Open every link in a private window
@@ -21,7 +21,7 @@
 ## Credit rules ($5.00 total)
 
 1. Test the tools on the class API first (free). Done: 16 of 16 passed.
-2. Then test in Bolna's text chat.
+2. Text chat tests are done. Chat does use credit: about $0.06 for 11 chats.
 3. Then voice calls, one at a time, started only by me.
 4. Calls stop at 5 minutes, or after repeated silence.
 5. After the first voice call: note the real cost and how many calls are left.
