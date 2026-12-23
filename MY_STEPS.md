@@ -4,12 +4,12 @@
 - [x] 2. Create the Bolna API key (30 days) and copy it once
 - [x] 3. Fill in the 3 values in `.env` and save
 - [x] 4. GitHub login (already done on this laptop)
-- [ ] 5. Work on the pitch deck during the build
-- [ ] 6. Check the agent in the Bolna dashboard
-- [ ] 7. Test calls, one at a time: https://airtel-voice-agent-asha.vercel.app (case 1 first)
+- [x] 5. Work on the pitch deck during the build
+- [x] 6. Check the agent in the Bolna dashboard
+- [x] 7. Test calls, one at a time: https://airtel-voice-agent-asha.vercel.app (case 1 first)
 - [ ] 8. Submit deck and eval set to get a testing turn
-- [ ] 9. Record one full call of about 60 seconds
-- [ ] 10. Open every link in a private window
+- [x] 9. Record one full call of about 60 seconds
+- [x] 10. Open every link in a private window
 - [ ] 11. Fill in the submission form
 
 ## Human transfer: live, using a demo number
