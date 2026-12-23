@@ -1,0 +1,15 @@
+{
+  "llm": {"provider": "openai", "family": "openai", "model": "gpt-4.1-mini", "temperature": 0.1, "max_tokens": 200},
+  "transcriber": {"provider": "deepgram", "model": "nova-3", "language": "multi", "stream": true, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 250},
+  "synthesizer": {"provider": "elevenlabs", "provider_config": {"voice": "Anika - Customer Care Agent", "voice_id": "90ipbRoKi4CpHXvKVtl0", "model": "eleven_v4_turbo"}, "stream": true, "buffer_size": 120, "audio_format": "wav"},
+  "task_config": {
+    "call_terminate": 600,
+    "hangup_after_silence": 40,
+    "check_if_user_online": true,
+    "trigger_user_online_message_after": 12,
+    "number_of_words_for_interruption": 2,
+    "hangup_after_LLMCall": true,
+    "call_cancellation_prompt": "End the call only if the caller has clearly said goodbye, or said they need nothing else, and the assistant has already said goodbye. If a ticket number was just given, or the caller is checking a cable, or a transfer is starting, do not end the call.",
+    "interruptible_hangup_message": true
+  }
+}

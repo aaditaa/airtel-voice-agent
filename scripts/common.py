@@ -47,3 +47,13 @@ def call(method, url, key, params=None, body=None, headers=None, timeout=30):
         return status, json.loads(raw), ms
     except ValueError:
         return status, raw, ms
+
+
+def redact(text):
+    """Replace any .env value, and the phone number in any format, with its name."""
+    e = env()
+    for k, v in e.items():
+        if v:
+            text = text.replace(v, f"<{k}>")
+    d = "".join(c for c in e.get("TRANSFER_NUMBER", "") if c.isdigit())
+    return text.replace(d[-10:], "<TRANSFER_NUMBER>") if len(d) >= 10 else text
