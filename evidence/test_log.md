@@ -24,3 +24,14 @@ One row per change. Results come only from real calls.
 | v18 | Same fault, now less often | Safety net: if she said she is connecting but the tool has not run, the caller's next word triggers it | Chat: cases 4 and 5 fired straight after the summary; case 7 fired on the caller's next word. Needs a voice call |
 
 Text chat cannot connect a real call. Bolna replies "Call transfer is not available in a text chat", so these results show only that the tool was called, never a completed transfer.
+
+## Voice call 3fe2dce9, case 7 (80 s, $0.09)
+
+- Digits: 9100000204 and "double 3, double 8" were both heard right the first time. This is the voice check for v14.
+- The caller spoke Hindi and Asha answered in Hindi. The short "one moment" lines before each tool were still in English.
+- Asha said the summary, then Transfer Call fired on its own. The tool returned "Transfer initiated".
+- Not a completed transfer. The carrier rejected the demo number ("Call recipient number invalid", 0 seconds). Bolna labels this "transfer-completed", but nobody was connected.
+
+| Version | Problem | Fix | Result |
+|---|---|---|---|
+| v19 | Voice call 3fe2dce9: the handoff summary left out the caller's name | Prompt: for a verified caller, start line 1 with their first name | Chat eacc9a62: summary began "Kiran", and Transfer Call fired in the same reply. Not re-tested by voice |

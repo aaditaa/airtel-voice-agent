@@ -16,7 +16,7 @@
 
 - [x] Transfer Call added. It uses a demo number that cannot ring anyone, so nothing is needed in `.env`.
 - [x] Chat tests for cases 4, 5, 7, 10, 11 and Sneha saying yes. Results are in `evidence/test_log.md`.
-- [ ] One voice call for case 7.
+- [x] One voice call for case 7: passed.
 
 ## Credit rules ($5.00 total)
 

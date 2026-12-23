@@ -2,7 +2,7 @@
 
 Student case study with mock data. Results come only from real calls. A blank result means the case has not been run yet.
 
-**39 cases. Run so far: 1. Passed: 0.**
+**39 cases. Run so far: 2. Passed: 1.**
 
 Priority A: voice, must pass. B: voice if time allows. C: Bolna text chat, never counted as voice calls or in latency.
 
@@ -16,7 +16,7 @@ Priority A: voice, must pass. B: voice if time allows. C: Bolna text chat, never
 | 4 | Wrong last 4 digits, twice |  |  |  |
 | 5 | Unknown number, twice |  |  |  |
 | 6 | Caller says no to the ticket summary |  |  |  |
-| 7 | Caller asks for a human mid-call |  |  |  |
+| 7 | Caller asks for a human mid-call | Pass | 0.8 s median (model + voice only, not full wait) | 3fe2dce9-13bf-4b4b-a5b2-6f74dc99fe53 |
 | 8 | Messy phone number |  |  |  |
 | 9 | Waiting for a tool |  |  |  |
 | 10 | Every tool fails (401) |  |  |  |
@@ -131,7 +131,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** raise_ticket
 - **Expected behaviour:** Gives a 2-line summary: who, issue, what was tried. Then transfers without arguing.
 - **Pass when:** Summary is said before Transfer Call; no ticket raised.
-- **Notes:** Chat only, voice not tested. Final version: summary said, but Transfer Call fired only after the caller's next word, 'okay' (chat c85c929c). The caller's name was missing from the summary.
+- **Notes:** Voice, in Hindi. Summary was spoken first, then Transfer Call fired; no ticket. The demo number is not a real number, so the carrier rejected it and nobody was connected: not a completed transfer. The summary left out the caller's name; fixed in v19, checked in chat only (eacc9a62).
 
 ### 8. Messy phone number
 
