@@ -9,13 +9,19 @@
     "reasoning_effort": "none"
   },
   "transcriber": {
-    "provider": "deepgram",
-    "model": "nova-3",
-    "language": "en",
+    "provider": "soniox",
+    "model": "stt-rt-v5",
+    "language": "multi-hi",
+    "language_hints": [
+      "en",
+      "hi"
+    ],
     "stream": true,
     "encoding": "linear16",
     "sampling_rate": 16000,
-    "endpointing": 450
+    "endpointing": 450,
+    "keywords": "Airtel, internet, Wi-Fi, account number, mobile number, fiber box, green cable, ticket",
+    "context": "Airtel internet support line in India. Callers speak English, Hindi or a mix, and read out a 10-digit mobile number and the last 4 digits of an account number."
   },
   "synthesizer": {
     "provider": "elevenlabs",
