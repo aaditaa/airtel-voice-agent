@@ -3,9 +3,10 @@
   "llm": {
     "provider": "openai",
     "family": "openai",
-    "model": "gpt-4.1-mini",
-    "temperature": 0.1,
-    "max_tokens": 200
+    "model": "gpt-5.4-mini",
+    "temperature": 1,
+    "max_tokens": 200,
+    "reasoning_effort": "none"
   },
   "transcriber": {
     "provider": "deepgram",
@@ -33,8 +34,8 @@
     "check_if_user_online": true,
     "trigger_user_online_message_after": 12,
     "number_of_words_for_interruption": 2,
-    "hangup_after_LLMCall": true,
-    "call_cancellation_prompt": "End the call only if the caller has clearly said goodbye, or said they need nothing else, and the assistant has already said goodbye. If a ticket number was just given, or the caller is checking a cable, do not end the call.",
-    "interruptible_hangup_message": true
+    "hangup_after_LLMCall": false,
+    "call_cancellation_prompt": null,
+    "interruptible_hangup_message": false
   }
 }
