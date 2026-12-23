@@ -14,9 +14,9 @@
 
 ## Human transfer: pending
 
-- [ ] Get the transfer destination from the college. Reminder at 11:35.
-- [ ] Say "transfer details ready", then say the type: phone number, SIP address or web URL. No secrets in chat.
-- [ ] Re-test the transfer part of cases 4, 5, 7, 10 and 37. Until then they are "pending transfer".
+- [ ] Put the real transfer number in `.env` (`TRANSFER_NUMBER=+91` and 10 digits) and save. The file still held the example text.
+- [ ] One voice call for case 7 after the chat tests.
+- [ ] Re-test the transfer part of cases 4, 5, 7, 10 and 37. They are "not tested yet".
 
 ## Credit rules ($5.00 total)
 

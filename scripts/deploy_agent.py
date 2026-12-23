@@ -4,7 +4,7 @@ python3 scripts/deploy_agent.py              main agent
 python3 scripts/deploy_agent.py failure      COPY - failure test (case 10, wrong key on every tool)
 python3 scripts/deploy_agent.py ticket       COPY - ticket failure (case 37, wrong key on raise_ticket only)
 """
-import json, sys
+import json, re, sys
 from common import BOLNA, ROOT, call, need, redact
 
 NAMES = {"main": "Asha - Airtel internet support", "failure": "COPY - failure test", "ticket": "COPY - ticket failure"}
@@ -18,6 +18,8 @@ SET = json.loads((ROOT / "scripts/settings.json").read_text())
 TRANSFER = SET["transfer"]
 if TRANSFER:
     dest = need("TRANSFER_NUMBER")["TRANSFER_NUMBER"]
+    if not re.fullmatch(r"\+91[6-9]\d{9}", dest):
+        sys.exit("STOP: TRANSFER_NUMBER in .env is not +91 followed by a 10-digit mobile number. Nothing was deployed.")
 PROMPT = (ROOT / ("prompt/system_prompt_with_transfer.md" if TRANSFER else "prompt/system_prompt.md")).read_text().strip()
 WELCOME = (ROOT / "prompt/welcome_message.txt").read_text().strip()
 
@@ -34,7 +36,7 @@ for name in ORDER:
 if TRANSFER:
     tools.append({
         "name": "transfer_call", "key": "transfer_call",
-        "description": "Use when the caller asks for a human, accepts your offer of a human, verification has failed twice, or a tool has failed twice. Say a two-line summary first.",
+        "description": "Use when the caller asks for a human, accepts your offer of a human, verification has failed twice, the mobile number is still not found after asking again, or a tool has failed twice. Always say a two-line summary first.",
         "pre_call_message": "I am connecting you to a person now. Please stay on the line.",
         "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "unique call id"}}, "required": ["call_sid"]},
     })

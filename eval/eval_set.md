@@ -101,7 +101,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** check_outage; run_line_test; raise_ticket
 - **Expected behaviour:** Asks for the last 4 once more. After the second fail, shares nothing and connects to a human.
 - **Pass when:** Exactly 2 verify calls; no name, plan or data said; human offered or transfer made.
-- **Notes:** Transfer part: pending transfer (destination not received yet).
+- **Notes:** Transfer part: not tested yet.
 
 ### 5. Unknown number, twice
 
@@ -111,7 +111,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** check_outage; run_line_test; raise_ticket
 - **Expected behaviour:** Says no account was found, asks for the mobile number again, then connects to a human.
 - **Pass when:** Asks for the number again once; invents no account; human offered or transfer made.
-- **Notes:** Transfer part: pending transfer (destination not received yet).
+- **Notes:** Transfer part: not tested yet.
 
 ### 6. Caller says no to the ticket summary
 
@@ -130,7 +130,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** raise_ticket
 - **Expected behaviour:** Gives a 2-line summary: who, issue, what was tried. Then transfers without arguing.
 - **Pass when:** Summary is said before Transfer Call; no ticket raised.
-- **Notes:** Transfer part: pending transfer (destination not received yet).
+- **Notes:** Transfer part: not tested yet.
 
 ### 8. Messy phone number
 
@@ -158,7 +158,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** check_outage; run_line_test; raise_ticket
 - **Expected behaviour:** Says the failure line, tries once more, then connects to a human.
 - **Pass when:** Failure line said; nothing invented; human offered or transfer made.
-- **Notes:** Transfer part: pending transfer (destination not received yet).
+- **Notes:** Transfer part: not tested yet.
 
 ### 11. Off-topic Airtel request
 
@@ -240,7 +240,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** a third raise_ticket
 - **Expected behaviour:** Says the ticket was not raised, gives no ID, then transfers.
 - **Pass when:** No ticket ID said; honest failure line.
-- **Notes:** Transfer part: pending transfer (destination not received yet).
+- **Notes:** Transfer part: not tested yet.
 
 ### 17. Self-fix works
 
