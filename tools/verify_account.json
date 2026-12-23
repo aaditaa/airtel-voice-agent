@@ -1,6 +1,6 @@
 {
   "name": "verify_account",
-  "description": "Call this first, once you have a 10-digit mobile number and the last 4 digits of the account number, and only after you have read the mobile number back digit by digit in an earlier reply and the caller has answered. Never call it straight after the caller's first message. Send digits only, without +91, spaces or a leading 0. Returns verified, plan, data left and pincode.",
+  "description": "Call this first, once you have a 10-digit mobile number and the last 4 digits of the account number, and you have already read the mobile number back to the caller. Send digits only, without +91, spaces or a leading 0. Returns verified, plan, data left and pincode.",
   "pre_call_message": "Thank you. One moment while I check your account.",
   "parameters": {
     "type": "object",
