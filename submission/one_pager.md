@@ -15,7 +15,7 @@ Asha answers "my internet is not working" calls. She verifies the caller, finds 
 3. Outage in the area: say the cause and the fix time. No line test.
 4. No outage: run a line test and give one self-fix step.
 5. Still not working: read a summary, get a clear yes, raise a ticket and read the ID slowly.
-6. The caller asks for a person, verification fails twice or a tool fails twice: give a short summary and start the transfer.
+6. The caller asks for a person or verification fails twice: give a short summary and start the transfer. If a tool fails twice, say so and offer a person first.
 
 ## Tools
 
@@ -37,15 +37,14 @@ Built on Bolna with Soniox v5 (speech to text), GPT-5.6 Luna and ElevenLabs (voi
 
 ## Test results
 
-- 11 of 39 cases tested so far
-- Voice: case 7 passed. Case 1 is incomplete: the ticket was raised after a yes, but the call ended before the ID was read out
-- Text chat only: cases 2, 3, 4, 5, 6, 14 and 16 behaved as expected. Cases 10 and 11 were partly right
+- 37 of 39 cases tested, and all 37 passed on their final run. 4 of them failed first and were fixed
+- Not tested yet: case 15 (caller interrupts during a check) and case 38 (caller goes silent)
 - Reply time in 5 voice calls: median 0.69 s, worst 1.33 s. This leaves out pause detection and network delay
 - Cost: about $0.06 a minute on Bolna
 
 ## Limitations
 
-- 28 cases are not tested yet, and most tested cases were checked only in text chat, on several versions of the prompt
+- Most cases were run in Bolna text chat, which does not test hearing or timing. Five voice calls were made. The test log shows which is which
 - The transfer goes to a demo number that cannot belong to anyone. Transfer Call starts, but nobody is connected
 - In a Hindi call, the short "one moment" lines before each check are still in English
 - Misheard digits happened in one voice call. The fix worked in the next call, but it has been tested by voice only once

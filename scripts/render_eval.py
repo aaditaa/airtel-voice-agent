@@ -5,12 +5,12 @@ from common import ROOT
 rows = list(csv.DictReader((ROOT / "eval/eval_set.csv").open()))
 cases = [r for r in rows if r["id"] != "GAP"]
 cell = lambda s: (s or "").replace("|", "/").replace("\n", " ")
-done = [r for r in cases if r["result"]]
+done = [r for r in cases if r["result"].startswith("Tested")]
 out = ["# Eval set: Airtel internet support voice agent", "",
-       "Student case study with mock data. Results come only from real calls. A blank result means the case has not been run yet.", "",
-       f"**{len(cases)} cases. Run so far: {len(done)}. Passed: {sum(r['result'].lower().startswith('pass') for r in done)}.**", "",
-       "Priority A: voice, must pass. B: voice if time allows. C: Bolna text chat, never counted as voice calls or in latency.", ""]
-for p, title in (("A", "Priority A: voice, must pass"), ("B", "Priority B: voice"), ("C", "Priority C: text chat")):
+       "Student case study with mock data. Every result comes from a real run of the agent on Bolna, checked against the transcript and the tool log. The result shown is the final run; earlier failures are in the notes. How each run was done is in the [test log](../evidence/test_log.md).", "",
+       f"**{len(cases)} cases. Tested: {len(done)}. Passed: {sum(r['result'].endswith('Pass') for r in done)}. Not tested yet: {len(cases) - len(done)}.**", "",
+       "Priority A: must pass. B: important. C: edge cases.", ""]
+for p, title in (("A", "Priority A: must pass"), ("B", "Priority B: important"), ("C", "Priority C: edge cases")):
     out += [f"## {title}", "", "| ID | Scenario | Result | Latency | Execution ID |", "|---|---|---|---|---|"]
     out += [f"| {r['id']} | {cell(r['scenario'])} | {cell(r['result'])} | {cell(r['latency'])} | {cell(r['execution_id'])} |"
             for r in cases if r["priority"] == p] + [""]

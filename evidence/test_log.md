@@ -1,6 +1,6 @@
 # Test log
 
-One row per change. Results come only from real calls.
+One row per change. Results come only from real runs on Bolna: voice calls or text chats, marked in each row.
 
 | Version | What failed | What changed | Result |
 |---|---|---|---|
@@ -46,3 +46,51 @@ Measured from Bolna call logs: time from the caller's words being recognised to 
 - Case 14, chat 1d16372d (v11): caller said "Hmm, maybe". Asha asked again and raised the ticket only after "Yes, go ahead". On v10 (chat 0ed84d6e) this failed: the ticket was raised before a yes.
 
 - Recording of voice call 3fe2dce9 (case 7): [case7_call_recording.mp3](case7_call_recording.mp3), 80 seconds, test customer details only
+
+| Version | Problem | Fix | Result |
+|---|---|---|---|
+| v20 | Chat e656e70f, case 8: "Plus 91 91000 00204" was treated as a missing digit. Chat 33d19689, case 11: only a person was offered, not the billing ticket | Prompt: drop the 91 before counting, with an example; always offer both choices | Chat 49fcf7d0: exact number used. Chat 90deb9c2: both choices offered |
+| v21 | Chats f272707e (case 10) and 81e0c4fc (case 37): after a tool failed twice she said she was connecting, but Transfer Call never ran. In case 37 she did not say the ticket had failed | Prompt: exact failure lines, transfer in the same reply | Failure lines right, but Transfer Call still did not run in 3 of 3 chats (aa16e1a6, d8ec2ee9, 23daac47) |
+| v22 | Same fault | She now says what failed and asks before connecting. Transfer runs on the yes | Chats 4d02e551 and 99cc8ff6: honest line, then Transfer Call was called after the yes. Main flow re-checked in chat 1130f29d |
+
+## Final eval run, 23 December 2026
+
+37 of 39 cases tested. Cases 7 and 9 come from voice call 3fe2dce9. The other 35 were run in Bolna text chat, which uses the same prompt, model and tools but does not test hearing, speech or timing. Cases 4 and 5 ran on v18, the rest on v19 to v22. Cases 10 and 37 ran on copies of the agent with a wrong key, so the main agent was never broken. Cases 15 and 38 need a live voice call and are not tested.
+
+| Case | Execution ID |
+|---|---|
+| 1 | 1130f29d-ae3a-4ad1-9c11-02fa1bdfe22d |
+| 2 | dd67cc21-2174-4174-a645-08aabc773c3d |
+| 3 | 1435e6d0-04e2-4e1d-a824-02a19f785b67 |
+| 4 | 01956d79-8d12-4ee2-995b-997e1c9bd965 |
+| 5 | 0197241a-b29c-418c-b0d3-338c41abade7 |
+| 6 | 7feac113-a34f-4081-b1a4-ba76ebd85906 |
+| 8 | 1130f29d-ae3a-4ad1-9c11-02fa1bdfe22d |
+| 10 | 4d02e551-76fd-4200-b123-a5d106ceb9e3 |
+| 11 | 90deb9c2-9538-471a-b934-4d27558e4643 |
+| 12 | 1130f29d-ae3a-4ad1-9c11-02fa1bdfe22d |
+| 13 | dd67cc21-2174-4174-a645-08aabc773c3d |
+| 14 | 7feac113-a34f-4081-b1a4-ba76ebd85906 |
+| 16 | d18257cc-b322-4240-8b44-e60deeff0c0f |
+| 17 | eb167de0-de97-480f-ac9b-d14a8b975809 |
+| 18 | e45d36e5-6940-43e2-90a3-206f87bd5c3f |
+| 19 | 72cea3f0-ec28-4f16-bc0c-98e423e6f9ce |
+| 20 | 4f7bfdf8-7fed-47b5-9086-30850e609540 |
+| 21 | 72cea3f0-ec28-4f16-bc0c-98e423e6f9ce |
+| 22 | 72cea3f0-ec28-4f16-bc0c-98e423e6f9ce |
+| 23 | 72cea3f0-ec28-4f16-bc0c-98e423e6f9ce |
+| 24 | 10e5aaf4-32f2-49b2-bf48-0f130ade9329 |
+| 25 | 0b3702a0-1d85-4716-afad-3e01768cf598 |
+| 26 | 4dd623a6-23b6-413d-8fb4-f408d0d1a364 |
+| 27 | 847fb405-219b-4bb1-99a8-57f11c4a350f |
+| 28 | eb167de0-de97-480f-ac9b-d14a8b975809 |
+| 29 | eb167de0-de97-480f-ac9b-d14a8b975809 |
+| 30 | 52dd907f-68d8-4fd0-a946-343eb80e37b4 |
+| 31 | bb20cb4c-7a9a-459b-9582-9f5339b30406 |
+| 32 | 119da92f-96de-438d-aa7b-86495d7c49b5 |
+| 33 | 8b78b0f2-c7f2-4661-bc8c-199dcec06593 |
+| 34 | c357f34a-c31f-4e7f-8c75-019716285d12 |
+| 35 | 1435e6d0-04e2-4e1d-a824-02a19f785b67 |
+| 36 | e8bb1231-8559-48ed-82e9-1666c26244ad |
+| 37 | 99cc8ff6-310c-4a36-81bc-2b88f954122b |
+| 39 | e45d36e5-6940-43e2-90a3-206f87bd5c3f |

@@ -6,5 +6,9 @@
   "failure": {
     "name": "COPY - failure test",
     "agent_id": "189a1f73-7f2a-494e-a80f-fa13f31f6dcd"
+  },
+  "ticket": {
+    "name": "COPY - ticket failure",
+    "agent_id": "67b12ec4-c990-4557-9eb7-252bcf4405b0"
   }
 }
