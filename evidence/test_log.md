@@ -44,3 +44,5 @@ Measured from Bolna call logs: time from the caller's words being recognised to 
 
 - Case 6, chat 431925ce (early version): caller said "No, don't raise it". No ticket was raised.
 - Case 14, chat 1d16372d (v11): caller said "Hmm, maybe". Asha asked again and raised the ticket only after "Yes, go ahead". On v10 (chat 0ed84d6e) this failed: the ticket was raised before a yes.
+
+- Recording of voice call 3fe2dce9 (case 7): [case7_call_recording.mp3](case7_call_recording.mp3), 80 seconds, test customer details only
