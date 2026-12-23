@@ -37,14 +37,15 @@ Built on Bolna with Soniox v5 (speech to text), GPT-5.6 Luna and ElevenLabs (voi
 
 ## Test results
 
-- 37 of 39 cases tested, and all 37 passed on their final run. 4 of them failed first and were fixed
-- Not tested yet: case 15 (caller interrupts during a check) and case 38 (caller goes silent)
+- All 39 cases tested: 37 passed on their final run, 1 partly passed, 1 failed. 4 of the 37 failed first and were fixed
+- Partly: case 15. She handled an interruption, but it came just after the check, not during it
+- Failed: case 38. When the caller went silent she asked once, not twice, and ended without a goodbye. A goodbye was added but not re-tested
 - Reply time in 5 voice calls: median 0.69 s, worst 1.33 s. This leaves out pause detection and network delay
 - Cost: about $0.06 a minute on Bolna
 
 ## Limitations
 
-- Most cases were run in Bolna text chat, which does not test hearing or timing. Five voice calls were made. The test log shows which is which
+- Most cases were run in Bolna text chat, which does not test hearing or timing. Six voice calls were made. The test log shows which is which
 - The transfer goes to a demo number that cannot belong to anyone. Transfer Call starts, but nobody is connected
 - In a Hindi call, the short "one moment" lines before each check are still in English
 - Misheard digits happened in one voice call. The fix worked in the next call, but it has been tested by voice only once

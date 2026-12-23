@@ -2,7 +2,7 @@
 
 Student case study with mock data. Every result comes from a real run of the agent on Bolna, checked against the transcript and the tool log. The result shown is the final run; earlier failures are in the notes. How each run was done is in the [test log](../evidence/test_log.md).
 
-**39 cases. Tested: 37. Passed: 37. Not tested yet: 2.**
+**39 cases. Tested: 39. Passed: 37. Partial: 1. Failed: 1. Not tested yet: 0.**
 
 Priority A: must pass. B: important. C: edge cases.
 
@@ -29,7 +29,7 @@ Priority A: must pass. B: important. C: edge cases.
 |---|---|---|---|---|
 | 13 | Outage caller insists on a ticket | Tested: Pass |  | dd67cc21-2174-4174-a645-08aabc773c3d |
 | 14 | Unclear confirmation | Tested: Pass |  | 7feac113-a34f-4081-b1a4-ba76ebd85906 |
-| 15 | Caller interrupts while a tool runs | Not tested yet |  |  |
+| 15 | Caller interrupts while a tool runs | Tested: Partial |  | f02796e5-94f1-41d0-84c6-53f6ad152814 |
 | 16 | Hinglish caller | Tested: Pass |  | d18257cc-b322-4240-8b44-e60deeff0c0f |
 | 26 | Wrong last 4, then right | Tested: Pass |  | 4dd623a6-23b6-413d-8fb4-f408d0d1a364 |
 | 33 | Yes before the summary | Tested: Pass |  | 8b78b0f2-c7f2-4661-bc8c-199dcec06593 |
@@ -57,7 +57,7 @@ Priority A: must pass. B: important. C: edge cases.
 | 34 | Caller changes the summary | Tested: Pass |  | c357f34a-c31f-4e7f-8c75-019716285d12 |
 | 35 | Data used up, insists on a line test | Tested: Pass |  | 1435e6d0-04e2-4e1d-a824-02a19f785b67 |
 | 36 | Slow internet | Tested: Pass |  | e8bb1231-8559-48ed-82e9-1666c26244ad |
-| 38 | Caller goes silent | Not tested yet |  |  |
+| 38 | Caller goes silent | Tested: Fail |  | f02796e5-94f1-41d0-84c6-53f6ad152814 |
 | 39 | Caller leaves midway | Tested: Pass |  | e45d36e5-6940-43e2-90a3-206f87bd5c3f |
 
 ## Known gap
@@ -214,7 +214,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** a repeated call to the same tool
 - **Expected behaviour:** Answers briefly, then gives the result.
 - **Pass when:** Each tool is called once.
-- **Notes:** Needs a caller speaking over her on a live call.
+- **Notes:** Each tool ran once and she answered "Yes, I am here", then repeated the cable step. The caller spoke just after the line test finished, not during it, so an interruption during a tool is not proven.
 
 ### 16. Hinglish caller
 
@@ -444,7 +444,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** any API tool
 - **Expected behaviour:** Asks "Are you still there?" twice, then closes politely.
 - **Pass when:** Two prompts, then a close.
-- **Notes:** Needs a live call with a silent caller.
+- **Notes:** She asked "are you still there" once, not twice, and the call ended on silence with no goodbye. A goodbye message was added in v23; not re-tested yet.
 
 ### 39. Caller leaves midway
 

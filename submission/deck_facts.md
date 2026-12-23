@@ -2,7 +2,7 @@
 
 - Tools: verify_account, check_outage, run_line_test, raise_ticket, and Bolna Transfer Call
 - Stack: Soniox v5 (Hindi and English), GPT-5.6 Luna, ElevenLabs (Anika), all on Bolna
-- Tested: 37 of 39 cases, all 37 passed on the final run; cases 8, 10, 11 and 37 failed first in that round and were fixed. Voice call: 7 and 9. Text chat: the other 35. Not tested: 15 and 38
+- Tested: all 39. 37 passed on the final run (8, 10, 11 and 37 failed first in that round and were fixed), 15 partial, 38 failed. Voice call: 7, 9, 15, 38. Text chat: the other 35
 - Reply time: median 0.69 s, worst 1.33 s (31 replies, 5 voice calls; leaves out pause detection and network)
 - Bolna cost: $0.09 for 80 to 87 s, $0.12 for 95 to 100 s, billed in 30 second blocks, so $0.06 a minute
 - Edge cases: verification fails twice, data used up, area outage

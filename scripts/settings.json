@@ -38,6 +38,7 @@
   "task_config": {
     "call_terminate": 300,
     "hangup_after_silence": 40,
+    "call_hangup_message": "I am ending this call now. Please call us again if you need help. Goodbye.",
     "check_if_user_online": true,
     "trigger_user_online_message_after": 12,
     "number_of_words_for_interruption": 2,

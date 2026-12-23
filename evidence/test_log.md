@@ -52,10 +52,11 @@ Measured from Bolna call logs: time from the caller's words being recognised to 
 | v20 | Chat e656e70f, case 8: "Plus 91 91000 00204" was treated as a missing digit. Chat 33d19689, case 11: only a person was offered, not the billing ticket | Prompt: drop the 91 before counting, with an example; always offer both choices | Chat 49fcf7d0: exact number used. Chat 90deb9c2: both choices offered |
 | v21 | Chats f272707e (case 10) and 81e0c4fc (case 37): after a tool failed twice she said she was connecting, but Transfer Call never ran. In case 37 she did not say the ticket had failed | Prompt: exact failure lines, transfer in the same reply | Failure lines right, but Transfer Call still did not run in 3 of 3 chats (aa16e1a6, d8ec2ee9, 23daac47) |
 | v22 | Same fault | She now says what failed and asks before connecting. Transfer runs on the yes | Chats 4d02e551 and 99cc8ff6: honest line, then Transfer Call was called after the yes. Main flow re-checked in chat 1130f29d |
+| v23 | Voice call f02796e5 (101 s, $0.12), case 38: she asked "are you still there" once, then the call ended on silence with no goodbye | Bolna's goodbye message was empty; now set. Bolna documents no setting for a second prompt | Not re-tested yet |
 
 ## Final eval run, 23 December 2026
 
-37 of 39 cases tested. Cases 7 and 9 come from voice call 3fe2dce9. The other 35 were run in Bolna text chat, which uses the same prompt, model and tools but does not test hearing, speech or timing. Cases 4 and 5 ran on v18, the rest on v19 to v22. Cases 10 and 37 ran on copies of the agent with a wrong key, so the main agent was never broken. Cases 15 and 38 need a live voice call and are not tested.
+All 39 cases tested: 37 passed, case 15 partly, case 38 failed. Cases 7 and 9 come from voice call 3fe2dce9, and cases 15 and 38 from voice call f02796e5. The other 35 were run in Bolna text chat, which uses the same prompt, model and tools but does not test hearing, speech or timing. Cases 4 and 5 ran on v18, the rest on v19 to v22. Cases 10 and 37 ran on copies of the agent with a wrong key, so the main agent was never broken.
 
 | Case | Execution ID |
 |---|---|

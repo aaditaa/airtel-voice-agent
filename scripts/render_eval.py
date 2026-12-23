@@ -8,7 +8,7 @@ cell = lambda s: (s or "").replace("|", "/").replace("\n", " ")
 done = [r for r in cases if r["result"].startswith("Tested")]
 out = ["# Eval set: Airtel internet support voice agent", "",
        "Student case study with mock data. Every result comes from a real run of the agent on Bolna, checked against the transcript and the tool log. The result shown is the final run; earlier failures are in the notes. How each run was done is in the [test log](../evidence/test_log.md).", "",
-       f"**{len(cases)} cases. Tested: {len(done)}. Passed: {sum(r['result'].endswith('Pass') for r in done)}. Not tested yet: {len(cases) - len(done)}.**", "",
+       f"**{len(cases)} cases. Tested: {len(done)}. Passed: {sum(r['result'].endswith('Pass') for r in done)}. Partial: {sum(r['result'].endswith('Partial') for r in done)}. Failed: {sum(r['result'].endswith('Fail') for r in done)}. Not tested yet: {len(cases) - len(done)}.**", "",
        "Priority A: must pass. B: important. C: edge cases.", ""]
 for p, title in (("A", "Priority A: must pass"), ("B", "Priority B: important"), ("C", "Priority C: edge cases")):
     out += [f"## {title}", "", "| ID | Scenario | Result | Latency | Execution ID |", "|---|---|---|---|---|"]
