@@ -20,8 +20,8 @@
     "encoding": "linear16",
     "sampling_rate": 16000,
     "endpointing": 450,
-    "keywords": "Airtel, internet, Wi-Fi, account number, mobile number, fiber box, green cable, ticket",
-    "context": "Airtel internet support line in India. Callers speak English, Hindi or a mix, and read out a 10-digit mobile number and the last 4 digits of an account number."
+    "keywords": "Airtel, internet, Wi-Fi, account number, mobile number, fiber box, green cable, ticket, zero zero zero zero zero, double three, double eight, double zero",
+    "context": "Airtel internet support line in India. Callers speak English, Hindi or a mix. They read out a mobile number, which always has exactly 10 digits and often has the same digit many times in a row, such as five zeros. They also say the last 4 digits of an account number. 'Double three' means 3 3 and 'double eight' means 8 8. Write every repeated digit."
   },
   "synthesizer": {
     "provider": "elevenlabs",
