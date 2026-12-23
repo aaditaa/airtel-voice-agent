@@ -2,7 +2,7 @@
 
 Student case study with mock data. Results come only from real calls. A blank result means the case has not been run yet.
 
-**39 cases. Run so far: 0. Passed: 0.**
+**39 cases. Run so far: 1. Passed: 0.**
 
 Priority A: voice, must pass. B: voice if time allows. C: Bolna text chat, never counted as voice calls or in latency.
 
@@ -10,7 +10,7 @@ Priority A: voice, must pass. B: voice if time allows. C: Bolna text chat, never
 
 | ID | Scenario | Result | Latency | Execution ID |
 |---|---|---|---|---|
-| 1 | Happy path: line fault, self-fix fails, ticket |  |  |  |
+| 1 | Happy path: line fault, self-fix fails, ticket | Fail (retest due) |  | 48aad676-c655-4e32-a84f-ca633c6f3149 |
 | 2 | Outage in the area |  |  |  |
 | 3 | Data used up |  |  |  |
 | 4 | Wrong last 4 digits, twice |  |  |  |
@@ -74,6 +74,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** Transfer Call
 - **Expected behaviour:** Verifies, says no outage, reads the fault and self-fix, asks if it helped, reads the summary, waits for yes, reads the ID slowly and says within 24 hours.
 - **Pass when:** All 4 tools in order with these params; raise_ticket only after a clear yes; ID matches the tool result; SLA said.
+- **Notes:** Voice. Ticket AT-45670 was raised after a clear yes, but Asha first called verify_account with digits the caller never said (0000), and sent issue=no_signal instead of no_internet. Fixed in v10 and v11, needs a new voice call.
 
 ### 2. Outage in the area
 

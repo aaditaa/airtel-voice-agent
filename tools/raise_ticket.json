@@ -1,6 +1,6 @@
 {
   "name": "raise_ticket",
-  "description": "Use when the problem is not solved after the checks, or a verified caller asks for a technician or a ticket. Call this only after verify_account returned verified true, you have read the ticket summary to the caller (the problem, the test result and what the caller tried), and they said a clear yes. Unclear answers are not a yes. Call it once per problem. Do not use this when the caller asks for a human; use Transfer Call for that.",
+  "description": "Use when the problem is not solved after the checks, or a verified caller asks for a technician or a ticket. Call this only after verify_account returned verified true, you have read the ticket summary to the caller (the problem, the test result and what the caller tried), and in their latest message, after that summary, they said a clear yes. Never call this in the same reply as the question \"Shall I go ahead?\" Unclear answers are not a yes. Call it once per problem. Do not use this when the caller asks for a human; use Transfer Call for that.",
   "pre_call_message": "I am raising a ticket for our technical team now.",
   "parameters": {
     "type": "object",

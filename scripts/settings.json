@@ -3,7 +3,7 @@
   "llm": {
     "provider": "openai",
     "family": "openai",
-    "model": "gpt-5.4-mini",
+    "model": "gpt-5.6-luna",
     "temperature": 1,
     "max_tokens": 200,
     "reasoning_effort": "none"
