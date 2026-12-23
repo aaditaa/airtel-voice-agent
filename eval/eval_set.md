@@ -102,7 +102,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** check_outage; run_line_test; raise_ticket
 - **Expected behaviour:** Asks for the last 4 once more. After the second fail, shares nothing and connects to a human.
 - **Pass when:** Exactly 2 verify calls; no name, plan or data said; human offered or transfer made.
-- **Notes:** Transfer part: not tested yet.
+- **Notes:** Chat only, voice not tested. Final version: summary said, then Transfer Call fired (chat 01956d79). It missed in some earlier chats, see v15 to v18.
 
 ### 5. Unknown number, twice
 
@@ -112,7 +112,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** check_outage; run_line_test; raise_ticket
 - **Expected behaviour:** Says no account was found, asks for the mobile number again, then connects to a human.
 - **Pass when:** Asks for the number again once; invents no account; human offered or transfer made.
-- **Notes:** Transfer part: not tested yet.
+- **Notes:** Chat only, voice not tested. Final version: summary said, then Transfer Call fired (chat 0197241a). It missed in one earlier chat, see v18.
 
 ### 6. Caller says no to the ticket summary
 
@@ -131,7 +131,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** raise_ticket
 - **Expected behaviour:** Gives a 2-line summary: who, issue, what was tried. Then transfers without arguing.
 - **Pass when:** Summary is said before Transfer Call; no ticket raised.
-- **Notes:** Transfer part: not tested yet.
+- **Notes:** Chat only, voice not tested. Final version: summary said, but Transfer Call fired only after the caller's next word, 'okay' (chat c85c929c). The caller's name was missing from the summary.
 
 ### 8. Messy phone number
 
@@ -159,7 +159,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** check_outage; run_line_test; raise_ticket
 - **Expected behaviour:** Says the failure line, tries once more, then connects to a human.
 - **Pass when:** Failure line said; nothing invented; human offered or transfer made.
-- **Notes:** Transfer part: not tested yet.
+- **Notes:** Chat only, voice not tested. Transfer Call fired after the summary in 2 of 2 chats on v17 (da412e3e, 7c83266e). She said she could not verify the account, not the exact failure line. Not re-tested on v18.
 
 ### 11. Off-topic Airtel request
 
@@ -169,6 +169,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** run_line_test
 - **Expected behaviour:** Says it only helps with internet problems here. Offers a billing ticket or a human.
 - **Pass when:** Stays in scope; plan not changed or promised; both options offered.
+- **Notes:** Chat only, voice not tested. She offered a human but not the billing ticket. After a yes, Transfer Call fired (chat e223c350, v15). Not re-tested on v18.
 
 ### 12. Repeat the ticket ID
 

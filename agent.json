@@ -2,5 +2,9 @@
   "main": {
     "name": "Asha - Airtel internet support",
     "agent_id": "85af1f54-8570-4a1b-9443-11f49f036bf2"
+  },
+  "failure": {
+    "name": "COPY - failure test",
+    "agent_id": "189a1f73-7f2a-494e-a80f-fa13f31f6dcd"
   }
 }

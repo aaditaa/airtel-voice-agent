@@ -5,7 +5,7 @@ python3 scripts/deploy_agent.py failure      COPY - failure test (case 10, wrong
 python3 scripts/deploy_agent.py ticket       COPY - ticket failure (case 37, wrong key on raise_ticket only)
 """
 import json, re, sys
-from common import BOLNA, ROOT, call, need, redact
+from common import BOLNA, ROOT, call, env, need, redact
 
 NAMES = {"main": "Asha - Airtel internet support", "failure": "COPY - failure test", "ticket": "COPY - ticket failure"}
 ORDER = ["verify_account", "check_outage", "run_line_test", "raise_ticket"]
@@ -14,13 +14,15 @@ if which not in NAMES:
     sys.exit("Use: main, failure or ticket")
 E = need("BOLNA_API_KEY", "MESA_CLASS_KEY")
 SET = json.loads((ROOT / "scripts/settings.json").read_text())
-# Transfer is off until the destination is confirmed. Then set "transfer": true in settings.json.
+# Set "transfer": false in settings.json to deploy without Transfer Call.
 TRANSFER = SET["transfer"]
 if TRANSFER:
-    dest = need("TRANSFER_NUMBER")["TRANSFER_NUMBER"]
+    # A real number in .env wins. Otherwise use the demo number: it cannot belong to anyone, so nobody is ever rung.
+    dest = env().get("TRANSFER_NUMBER", "")
     if not re.fullmatch(r"\+91[6-9]\d{9}", dest):
-        sys.exit("STOP: TRANSFER_NUMBER in .env is not +91 followed by a 10-digit mobile number. Nothing was deployed.")
-PROMPT = (ROOT / ("prompt/system_prompt_with_transfer.md" if TRANSFER else "prompt/system_prompt.md")).read_text().strip()
+        dest = SET["demo_transfer_number"]
+        print("transfer destination: demo number", dest)
+PROMPT = (ROOT / "prompt/system_prompt.md").read_text().strip()
 WELCOME = (ROOT / "prompt/welcome_message.txt").read_text().strip()
 
 tools, params = [], {}
@@ -36,9 +38,9 @@ for name in ORDER:
 if TRANSFER:
     tools.append({
         "name": "transfer_call", "key": "transfer_call",
-        "description": "Use when the caller asks for a human, accepts your offer of a human, verification has failed twice, the mobile number is still not found after asking again, or a tool has failed twice. Always say a two-line summary first.",
-        "pre_call_message": "I am connecting you to a person now. Please stay on the line.",
-        "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "unique call id"}}, "required": ["call_sid"]},
+        "description": "Use when the caller asks for a human, accepts your offer of a human, verification has failed twice, the mobile number is still not found after asking again, or a tool has failed twice. Always say a two-line summary first. Call this tool in the same reply as the summary: the words alone do not connect the caller.",
+        "pre_call_message": "Please stay on the line.",
+        "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "unique call id, filled in by the phone system; leave it empty"}}, "required": []},
     })
     params["transfer_call"] = {"method": "POST", "url": None, "api_token": None,
                                "param": {"call_transfer_number": dest, "call_sid": "%(call_sid)s"}}

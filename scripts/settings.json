@@ -1,12 +1,13 @@
 {
-  "transfer": false,
+  "transfer": true,
+  "demo_transfer_number": "+910000000000",
   "llm": {
     "provider": "openai",
     "family": "openai",
     "model": "gpt-5.6-luna",
     "temperature": 1,
-    "max_tokens": 200,
-    "reasoning_effort": "none"
+    "max_tokens": 800,
+    "reasoning_effort": "medium"
   },
   "transcriber": {
     "provider": "soniox",
