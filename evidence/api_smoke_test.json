@@ -1,0 +1,362 @@
+{
+  "run_at": "2026-12-23T11:19:16+05:30",
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "check": "account Rohit",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "params": {
+          "mobile": "9100000201",
+          "account_last4": "4821"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 230,
+      "pass": true,
+      "response": {
+        "verified": true,
+        "mobile": "9100000201",
+        "name": "Rohit Kumar",
+        "plan": "Airtel Xstream Fiber 100",
+        "pincode": "560034",
+        "data_left_gb": 2875,
+        "data_total_gb": 3300,
+        "plan_expires_on": "2027-01-15",
+        "message": "Thank you, Rohit. You are on Airtel Xstream Fiber 100. You have 2875 GB of data left. Your plan is valid till Friday, 15 January."
+      }
+    },
+    {
+      "check": "account Sneha",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "params": {
+          "mobile": "9100000202",
+          "account_last4": "1137"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 158,
+      "pass": true,
+      "response": {
+        "verified": true,
+        "mobile": "9100000202",
+        "name": "Sneha Patel",
+        "plan": "Airtel Unlimited 5G",
+        "pincode": "400076",
+        "data_left_gb": 0,
+        "data_total_gb": 50,
+        "plan_expires_on": "2026-12-31",
+        "message": "Thank you, Sneha. You are on Airtel Unlimited 5G. You have used all 50 GB of your data. Your plan is valid till Thursday, 31 December."
+      }
+    },
+    {
+      "check": "account Kiran",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 181,
+      "pass": true,
+      "response": {
+        "verified": true,
+        "mobile": "9100000204",
+        "name": "Kiran Rao",
+        "plan": "Airtel Xstream Fiber 300",
+        "pincode": "400076",
+        "data_left_gb": 3100,
+        "data_total_gb": 3300,
+        "plan_expires_on": "2027-01-10",
+        "message": "Thank you, Kiran. You are on Airtel Xstream Fiber 300. You have 3100 GB of data left. Your plan is valid till Sunday, 10 January."
+      }
+    },
+    {
+      "check": "account wrong last 4",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "params": {
+          "mobile": "9100000202",
+          "account_last4": "0000"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 152,
+      "pass": true,
+      "response": {
+        "verified": false,
+        "mobile": "9100000202",
+        "message": "The account number does not match. Please say the last four digits again."
+      }
+    },
+    {
+      "check": "account unknown",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "params": {
+          "mobile": "9100000999",
+          "account_last4": "1234"
+        }
+      },
+      "expected_status": 404,
+      "status": 404,
+      "ms": 153,
+      "pass": true,
+      "response": {
+        "error": "ACCOUNT_NOT_FOUND",
+        "message": "I could not find an account with this mobile number."
+      }
+    },
+    {
+      "check": "outage 560034",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
+      "request": {
+        "params": {
+          "pincode": "560034"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 148,
+      "pass": true,
+      "response": {
+        "pincode": "560034",
+        "area": "Koramangala, Bengaluru",
+        "outage": true,
+        "cause": "Fiber cut on the main line",
+        "eta_spoken": "by 6 PM today",
+        "message": "There is a network outage in Koramangala, Bengaluru because of a fiber cut on the main line. We expect to fix it by 6 PM today."
+      }
+    },
+    {
+      "check": "outage 400076",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
+      "request": {
+        "params": {
+          "pincode": "400076"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 160,
+      "pass": true,
+      "response": {
+        "pincode": "400076",
+        "area": "Powai, Mumbai",
+        "outage": false,
+        "message": "There is no network outage in your area right now."
+      }
+    },
+    {
+      "check": "outage bad pincode",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
+      "request": {
+        "params": {
+          "pincode": "5600"
+        }
+      },
+      "expected_status": 422,
+      "status": 422,
+      "ms": 156,
+      "pass": true,
+      "response": {
+        "error": "BAD_REQUEST",
+        "message": "The field 'pincode' is not a 6-digit pincode.",
+        "field": "pincode"
+      }
+    },
+    {
+      "check": "line test Rohit",
+      "method": "POST",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
+      "request": {
+        "body": {
+          "mobile": "9100000201"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 167,
+      "pass": true,
+      "response": {
+        "mobile": "9100000201",
+        "result": "ok",
+        "message": "The line test is fine. Your line is working."
+      }
+    },
+    {
+      "check": "line test Kiran",
+      "method": "POST",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
+      "request": {
+        "body": {
+          "mobile": "9100000204"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 157,
+      "pass": true,
+      "response": {
+        "mobile": "9100000204",
+        "result": "fault",
+        "fault_code": "ONT_LOS",
+        "fault_spoken": "Your fiber box is not getting a signal",
+        "self_fix": "Check that the green cable is tight at the box.",
+        "recommended_priority": "P2",
+        "message": "The test shows a problem. Your fiber box is not getting a signal. Check that the green cable is tight at the box."
+      }
+    },
+    {
+      "check": "ticket valid",
+      "method": "POST",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+      "request": {
+        "body": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P2",
+          "summary": "No internet since morning. Line test shows ONT_LOS. Cable check did not help."
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 156,
+      "pass": true,
+      "response": {
+        "created": true,
+        "ticket_id": "AT-42224",
+        "mobile": "9100000204",
+        "issue": "no_internet",
+        "priority": "P2",
+        "sla": "within 24 hours",
+        "message": "I have raised ticket A T 4 2 2 2 4. Our team will act on it within 24 hours."
+      }
+    },
+    {
+      "check": "ticket bad issue",
+      "method": "POST",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+      "request": {
+        "body": {
+          "mobile": "9100000204",
+          "issue": "wifi",
+          "priority": "P2",
+          "summary": "No internet since morning. Line test shows ONT_LOS. Cable check did not help."
+        }
+      },
+      "expected_status": 422,
+      "status": 422,
+      "ms": 153,
+      "pass": true,
+      "response": {
+        "error": "BAD_REQUEST",
+        "message": "The field 'issue' is not one of: no_internet, slow_speed, no_signal, billing, other.",
+        "field": "issue"
+      }
+    },
+    {
+      "check": "ticket bad priority",
+      "method": "POST",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+      "request": {
+        "body": {
+          "mobile": "9100000204",
+          "issue": "no_internet",
+          "priority": "P9",
+          "summary": "No internet since morning. Line test shows ONT_LOS. Cable check did not help."
+        }
+      },
+      "expected_status": 422,
+      "status": 422,
+      "ms": 163,
+      "pass": true,
+      "response": {
+        "error": "BAD_REQUEST",
+        "message": "The field 'priority' is not one of: P1, P2, P3.",
+        "field": "priority"
+      }
+    },
+    {
+      "check": "wrong key",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      "expected_status": 401,
+      "status": 401,
+      "ms": 157,
+      "pass": true,
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Missing or wrong API key. Send the header Authorization: Bearer <CLASS_KEY>."
+      }
+    },
+    {
+      "check": "soft errors 404",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "headers": {
+          "X-Mesa-Soft-Errors": "1"
+        },
+        "params": {
+          "mobile": "9100000999",
+          "account_last4": "1234"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 172,
+      "pass": true,
+      "response": {
+        "error": "ACCOUNT_NOT_FOUND",
+        "message": "I could not find an account with this mobile number.",
+        "status": 404
+      }
+    },
+    {
+      "check": "soft errors 401",
+      "method": "GET",
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "request": {
+        "headers": {
+          "X-Mesa-Soft-Errors": "1"
+        },
+        "params": {
+          "mobile": "9100000204",
+          "account_last4": "3388"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "ms": 157,
+      "pass": true,
+      "response": {
+        "error": "UNAUTHORIZED",
+        "message": "Missing or wrong API key. Send the header Authorization: Bearer <CLASS_KEY>.",
+        "status": 401
+      }
+    }
+  ]
+}

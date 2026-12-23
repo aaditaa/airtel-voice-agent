@@ -12,30 +12,34 @@ ORDER = ["verify_account", "check_outage", "run_line_test", "raise_ticket"]
 which = sys.argv[1] if len(sys.argv) > 1 else "main"
 if which not in NAMES:
     sys.exit("Use: main, failure or ticket")
-E = need("BOLNA_API_KEY", "MESA_CLASS_KEY", "TRANSFER_NUMBER")
-digits = "".join(c for c in E["TRANSFER_NUMBER"] if c.isdigit())[-10:]
-if len(digits) != 10:
-    sys.exit("TRANSFER_NUMBER needs 10 digits")
-PROMPT = (ROOT / "prompt/system_prompt.md").read_text().strip()
-WELCOME = (ROOT / "prompt/welcome_message.txt").read_text().strip()
+E = need("BOLNA_API_KEY", "MESA_CLASS_KEY")
 SET = json.loads((ROOT / "scripts/settings.json").read_text())
+# Transfer is off until the destination is confirmed. Then set "transfer": true in settings.json.
+TRANSFER = SET["transfer"]
+if TRANSFER:
+    dest = need("TRANSFER_NUMBER")["TRANSFER_NUMBER"]
+PROMPT = (ROOT / ("prompt/system_prompt_with_transfer.md" if TRANSFER else "prompt/system_prompt.md")).read_text().strip()
+WELCOME = (ROOT / "prompt/welcome_message.txt").read_text().strip()
 
 tools, params = [], {}
 for name in ORDER:
     t = json.loads((ROOT / f"tools/{name}.json").read_text())
     wrong = which == "failure" or (which == "ticket" and name == "raise_ticket")
+    if not TRANSFER:
+        t["description"] = t["description"].replace("; use Transfer Call for that", "")
     v = t.pop("value")
     v["api_token"] = "Bearer wrong-key-on-purpose" if wrong else v["api_token"].replace("<MESA_CLASS_KEY>", E["MESA_CLASS_KEY"])
     tools.append(t)
     params[name] = v
-tools.append({
-    "name": "transfer_call", "key": "transfer_call",
-    "description": "Use when the caller asks for a human, accepts your offer of a human, verification has failed twice, or a tool has failed twice. Say a two-line summary first.",
-    "pre_call_message": "I am connecting you to a person now. Please stay on the line.",
-    "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "unique call id"}}, "required": ["call_sid"]},
-})
-params["transfer_call"] = {"method": "POST", "url": None, "api_token": None,
-                           "param": {"call_transfer_number": "+91" + digits, "call_sid": "%(call_sid)s"}}
+if TRANSFER:
+    tools.append({
+        "name": "transfer_call", "key": "transfer_call",
+        "description": "Use when the caller asks for a human, accepts your offer of a human, verification has failed twice, or a tool has failed twice. Say a two-line summary first.",
+        "pre_call_message": "I am connecting you to a person now. Please stay on the line.",
+        "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "unique call id"}}, "required": ["call_sid"]},
+    })
+    params["transfer_call"] = {"method": "POST", "url": None, "api_token": None,
+                               "param": {"call_transfer_number": dest, "call_sid": "%(call_sid)s"}}
 
 payload = {
     "agent_config": {
@@ -91,12 +95,15 @@ def same_params(n):
 
 checks = {"welcome message": cfg.get("agent_welcome_message") == WELCOME,
           "system prompt": (prompts.get("task_1") or {}).get("system_prompt", "").strip() == PROMPT,
-          "5 tools": sorted(t["name"] for t in live) == sorted(params)}
+          f"{len(params)} tools": sorted(t["name"] for t in live) == sorted(params)}
 for n in ORDER:
     checks[f"{n} url and params"] = same_params(n)
     checks[f"{n} soft-errors header"] = (lp.get(n, {}).get("headers") or {}).get("X-Mesa-Soft-Errors") == "1"
     checks[f"{n} key"] = lp.get(n, {}).get("api_token") == params[n]["api_token"]
-checks["transfer number"] = digits in json.dumps(lp.get("transfer_call", {}))
+if TRANSFER:
+    checks["transfer destination"] = dest in json.dumps(lp.get("transfer_call", {}))
+else:
+    checks["no transfer tool yet"] = "transfer_call" not in lp
 for k, ok in checks.items():
     print("OK  " if ok else "MISSING", k)
 tc = task["tools_config"]
