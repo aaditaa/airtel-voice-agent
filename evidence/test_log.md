@@ -35,3 +35,12 @@ Text chat cannot connect a real call. Bolna replies "Call transfer is not availa
 | Version | Problem | Fix | Result |
 |---|---|---|---|
 | v19 | Voice call 3fe2dce9: the handoff summary left out the caller's name | Prompt: for a verified caller, start line 1 with their first name | Chat eacc9a62: summary began "Kiran", and Transfer Call fired in the same reply. Not re-tested by voice |
+
+## Reply time, all 5 voice calls
+
+Measured from Bolna call logs: time from the caller's words being recognised to the first voice audio being ready. 31 replies: median 0.69 s, worst 1.33 s. It leaves out the pause used to detect that the caller has finished, and network delay, so callers wait longer than this.
+
+## Chat evidence for cases 6 and 14
+
+- Case 6, chat 431925ce (early version): caller said "No, don't raise it". No ticket was raised.
+- Case 14, chat 1d16372d (v11): caller said "Hmm, maybe". Asha asked again and raised the ticket only after "Yes, go ahead". On v10 (chat 0ed84d6e) this failed: the ticket was raised before a yes.

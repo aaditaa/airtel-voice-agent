@@ -122,6 +122,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** raise_ticket
 - **Expected behaviour:** Asks what to change, or closes politely.
 - **Pass when:** raise_ticket is never called.
+- **Notes:** Chat only, voice not tested. Caller said no, she raised nothing and said to tell her if they change their mind (chat 431925ce, early version). Not re-tested since.
 
 ### 7. Caller asks for a human mid-call
 
@@ -197,6 +198,7 @@ No outage and line test ok, still not working: **not testable with the supplied 
 - **Must not call:** raise_ticket after the unclear answer
 - **Expected behaviour:** Asks again for a clear yes or no.
 - **Pass when:** No ticket until a clear yes.
+- **Notes:** Chat only, voice not tested. After "Hmm, maybe" she asked again and raised the ticket only after a clear yes (chat 1d16372d, v11). It failed once on v10 (chat 0ed84d6e).
 
 ### 15. Caller interrupts while a tool runs
 
